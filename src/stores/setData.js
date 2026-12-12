@@ -1,12 +1,22 @@
 import { defineStore } from "pinia";
 import { DEFAULT_SEED_COLOR } from "@/utils/theme";
 
+const getSystemLanguage = () => {
+  if (typeof navigator === "undefined") {
+    return "en";
+  }
+  const language = navigator.language?.toLowerCase() ?? "";
+  if (language.startsWith("zh")) return "zh";
+  if (language.startsWith("ja")) return "ja";
+  return "en";
+};
+
 const useSetDataStore = defineStore("setData", {
   state: () => {
     return {
       // Language
       // en / ja
-      language: "en",
+      language: getSystemLanguage(),
       // Theme category: light / dark / system
       themeType: "dark",
       // Theme / background mode

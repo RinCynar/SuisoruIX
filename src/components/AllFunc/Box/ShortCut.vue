@@ -145,6 +145,9 @@ import SvgIcon from "@/components/SvgIcon.vue";
 import identifyInput from "@/utils/identifyInput";
 import { onMounted, onBeforeUnmount } from "vue";
 
+// This export identifier is intentionally non-localized.
+const BOOKMARK_EXPORT_NAME = "SuisoruIXFile";
+
 const set = setStore();
 const site = siteStore();
 const { t } = useI18n();
@@ -342,11 +345,11 @@ function downloadHtmlFile() {
     <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
     <meta http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'none'; img-src data: *; object-src 'none'"></meta>
-    <TITLE>Bookmarks</TITLE>
-    <H1>SuisoruIXFile</H1>
+    <TITLE>${BOOKMARK_EXPORT_NAME}</TITLE>
+    <H1>${BOOKMARK_EXPORT_NAME}</H1>
 
     <DL><p>
-        <DT><H3 ADD_DATE="1716991740" LAST_MODIFIED="1716991740">SuisoruIXFile</H3>
+        <DT><H3 ADD_DATE="1716991740" LAST_MODIFIED="1716991740">${BOOKMARK_EXPORT_NAME}</H3>
         <DL><p>
             ${DTinnerStr}
         </DL><p>
@@ -358,7 +361,7 @@ function downloadHtmlFile() {
 
   const aLink = document.createElement("a");
   aLink.href = htmlStrUrl;
-  aLink.download = "SuisoruIXFile.html";
+  aLink.download = `${BOOKMARK_EXPORT_NAME}.html`;
   aLink.click();
   URL.revokeObjectURL(htmlStrUrl);
 }
