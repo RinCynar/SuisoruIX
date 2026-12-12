@@ -172,6 +172,8 @@ export default {
   "shortcut.deleteFail": "Shortcut deletion failed, please try again",
   "shortcut.deleteDialogTitle": "Delete shortcut",
   "shortcut.deleteDialogContent": "Confirm Delete {name} Shortcut? This action cannot be undone!",
+  "shortcut.download": "Download",
+  "shortcut.upload": "Upload",
 
   // Footer
   "footer.about": "About",

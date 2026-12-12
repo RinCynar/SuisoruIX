@@ -51,12 +51,12 @@
     <div class="footer__btn-group">
       <div class="footer__btn" @click="downloadHtmlFile">
         <SvgIcon iconName="icon-xiazai" />
-        <span class="btnName">DL</span>
+        <span class="btnName">{{ t("shortcut.download") }}</span>
       </div>
       <div class="footer__btn" @click="clickFileDom">
         <input type="file" name="Upload" id="shortCutUploadInput" />
         <SvgIcon iconName="icon-shangchuan" />
-        <span class="btnName">UP</span>
+        <span class="btnName">{{ t("shortcut.upload") }}</span>
       </div>
     </div>
   </div>

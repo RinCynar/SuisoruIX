@@ -36,7 +36,6 @@
         id="main-input"
         ref="searchInputRef"
         type="text"
-        label="search"
         :title="t('search.inputTitle')"
         autocomplete="false"
         :placeholder="inputTip"
