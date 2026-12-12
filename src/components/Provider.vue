@@ -26,6 +26,8 @@ import {
   dateEnUS,
   jaJP,
   dateJaJP,
+  zhCN,
+  dateZhCN,
   darkTheme,
   NConfigProvider,
   NDialogProvider,
@@ -43,8 +45,8 @@ const set = setStore();
 
 const naiveTheme = computed(() => (resolvedScheme.value === "light" ? null : darkTheme));
 
-const locale = computed(() => (set.language === "ja" ? jaJP : enUS));
-const dateLocale = computed(() => (set.language === "ja" ? dateJaJP : dateEnUS));
+const locale = computed(() => (set.language === "ja" ? jaJP : set.language === "zh" ? zhCN : enUS));
+const dateLocale = computed(() => (set.language === "ja" ? dateJaJP : set.language === "zh" ? dateZhCN : dateEnUS));
 
 const themeOverrides = computed(() => buildNaiveThemeOverrides(naivePalette.value));
 
