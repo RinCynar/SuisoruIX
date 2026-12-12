@@ -135,7 +135,6 @@ const setCustomEngine = () => {
   width: 100%;
   color: var(--md-sys-color-on-surface);
   background-color: var(--md-sys-color-surface-container-highest);
-  backdrop-filter: blur(var(--md-sys-surface-blur));
   border-radius: var(--md-sys-shape-corner-extra-large);
   box-shadow: var(--md-sys-elevation-2);
   box-sizing: border-box;

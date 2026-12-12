@@ -184,7 +184,6 @@ const changeEngine = () => {
     border-radius: var(--md-sys-shape-corner-extra-large);
     color: var(--md-sys-color-on-surface);
     background-color: var(--md-sys-color-surface-container-low);
-    backdrop-filter: blur(var(--md-sys-surface-blur));
     opacity: 1;
     box-shadow: var(--md-sys-elevation-0);
     animation: fade-up-in 0.7s var(--md-sys-motion-easing-emphasized-decelerate);

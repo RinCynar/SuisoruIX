@@ -236,7 +236,6 @@ onBeforeUnmount(() => {
         transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
       &:hover {
         background-color: var(--md-sys-color-surface-container);
-        backdrop-filter: blur(var(--md-sys-surface-blur));
       }
       &:active {
         transform: scale(0.92);

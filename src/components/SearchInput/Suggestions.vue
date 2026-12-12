@@ -191,7 +191,6 @@ defineExpose({ keyboardEvents });
   overflow: hidden;
   color: var(--md-sys-color-on-surface);
   background-color: var(--md-sys-color-surface-container-high);
-  backdrop-filter: blur(var(--md-sys-surface-blur));
   border-radius: var(--md-sys-shape-corner-extra-large);
   box-shadow: var(--md-sys-elevation-2);
   transition:

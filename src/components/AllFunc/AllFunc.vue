@@ -32,7 +32,6 @@ const status = statusStore();
   height: 64vh;
   max-width: 1200px;
   background-color: var(--md-sys-color-surface-container-highest);
-  backdrop-filter: blur(var(--md-sys-surface-blur));
   color: var(--md-sys-color-on-surface);
   border-radius: var(--md-sys-shape-corner-extra-large);
   box-shadow: var(--md-sys-elevation-2);
