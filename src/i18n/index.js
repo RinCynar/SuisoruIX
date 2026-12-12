@@ -2,13 +2,14 @@ import { computed } from "vue";
 import { setStore } from "@/stores";
 import en from "./en";
 import ja from "./ja";
+import zh from "./zh";
 
-const messages = { en, ja };
+const messages = { en, ja, zh };
 
 /**
  * Lightweight i18n composable.
  * Reactively resolves translations based on the persisted `language` setting
- * (supported: "en" / "ja").
+ * (supported: "en" / "ja" / "zh").
  *
  * @returns {{ t: Function, weekdays: import("vue").ComputedRef<string[]>, language: import("vue").ComputedRef<string> }}
  */

@@ -19,8 +19,6 @@ const useSetDataStore = defineStore("setData", {
       seedColor: DEFAULT_SEED_COLOR,
       // Background mask
       showBackgroundGray: true,
-      // Background blur
-      backgroundBlur: 0,
       // Search engine
       searchEngine: "bing",
       lastSearchEngine: "bing",
@@ -75,7 +73,7 @@ const useSetDataStore = defineStore("setData", {
       if (!["default", "m3", "custom"].includes(this.backgroundType)) {
         this.backgroundType = "default";
       }
-      if (!["en", "ja"].includes(this.language)) {
+      if (!["en", "ja", "zh"].includes(this.language)) {
         this.language = "en";
       }
       if (!["light", "dark", "system"].includes(this.themeType)) {

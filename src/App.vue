@@ -87,7 +87,7 @@ let systemThemeQuery = null;
 
 const applyCurrentTheme = (seedOverride) => {
   const htmlElement = document.documentElement;
-  htmlElement.setAttribute("lang", set.language === "ja" ? "ja" : "en");
+  htmlElement.setAttribute("lang", set.language === "ja" ? "ja" : set.language === "zh" ? "zh-CN" : "en");
   const surfaceMode = set.backgroundType === "m3" ? "solid" : "wallpaper";
   const seed =
     seedOverride ?? (surfaceMode === "solid" ? set.seedColor : getWallpaperSeed());

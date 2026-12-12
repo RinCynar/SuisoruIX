@@ -3,11 +3,11 @@
     <n-tabs class="set" size="large" justify-content="space-evenly" animated>
       <n-tab-pane name="main" :tab="t('settings.tab.basic')">
         <n-scrollbar class="scrollbar">
-          <n-h6 prefix="bar"> Language </n-h6>
+          <n-h6 prefix="bar">{{ t('settings.language.section') }}</n-h6>
           <n-card class="set-item">
             <div class="name">
-              <span class="title">Language</span>
-              <span class="tip">English / 日本語</span>
+              <span class="title">{{ t('settings.language.title') }}</span>
+              <span class="tip">{{ t('settings.language.tip') }}</span>
             </div>
             <n-select class="set" v-model:value="language" :options="languageOptions" />
           </n-card>
@@ -73,20 +73,6 @@
               <span class="tip">{{ t('settings.theme.maskTip') }}</span>
             </div>
             <n-switch v-model:value="showBackgroundGray" />
-          </n-card>
-          <n-card v-if="backgroundType !== 'm3'" class="set-item">
-            <div class="name">
-              <span class="title">{{ t('settings.theme.blur') }}</span>
-              <span class="tip">{{ t('settings.theme.blurTip') }}</span>
-            </div>
-            <n-slider
-              class="set"
-              v-model:value="backgroundBlur"
-              :step="0.01"
-              :min="0"
-              :max="10"
-              :tooltip="false"
-            />
           </n-card>
           <n-h6 prefix="bar">{{ t('settings.search.section') }}</n-h6>
           <n-card class="set-item">
@@ -262,7 +248,6 @@ import {
   NForm,
   NFormItem,
   NInput,
-  NSlider,
   NColorPicker,
   NText,
 } from "naive-ui";
@@ -282,7 +267,6 @@ const {
   backgroundCustom,
   seedColor,
   showBackgroundGray,
-  backgroundBlur,
   smallInput,
   autoFocus,
   autoInputBlur,
@@ -301,10 +285,11 @@ const customCoverUrl = ref("");
 const customPreview = ref("");
 const seedColorValue = ref(seedColor.value);
 
-const languageOptions = [
-  { label: "English", value: "en" },
-  { label: "日本語", value: "ja" },
-];
+const languageOptions = computed(() => [
+  { label: t('settings.language.english'), value: "en" },
+  { label: t('settings.language.japanese'), value: "ja" },
+  { label: t('settings.language.chinese'), value: "zh" },
+]);
 
 const themeTypeOptions = computed(() => [
   { label: t("settings.theme.type.light"), value: "light" },

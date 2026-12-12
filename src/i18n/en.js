@@ -52,6 +52,12 @@ export default {
   "settings.tab.basic": "Basic",
   "settings.tab.personalize": "Personalize",
   "settings.tab.other": "More",
+  "settings.language.section": "Language",
+  "settings.language.title": "Language",
+  "settings.language.tip": "Choose the interface language",
+  "settings.language.english": "English",
+  "settings.language.japanese": "Japanese",
+  "settings.language.chinese": "Simplified Chinese",
 
   // Settings - theme
   "settings.theme.section": "Theme",
@@ -76,8 +82,6 @@ export default {
   "settings.theme.remove": "Remove",
   "settings.theme.mask": "Background Mask",
   "settings.theme.maskTip": "Display a dark gradient mask over the background image",
-  "settings.theme.blur": "Background Blur",
-  "settings.theme.blurTip": "Adjust the gaussian blur of the background image",
   "settings.theme.enabled": "Switched to {name}",
 
   // Custom background modal
@@ -183,14 +187,14 @@ export default {
 
   // About
   "about.title": "✨ SuisoruIX",
-  "about.desc": "A beautiful Material You start page developed by the Open Source Community.",
+  "about.desc": "A Material You start page maintained by the open-source community.",
   "about.designTitle": "🎨 Design",
-  "about.designDesc": "Built with Material Design 3 (Material You) guidelines, featuring:",
+  "about.designDesc": "Uses Material Design 3 (Material You) guidelines:",
   "about.designDynamic": "Dynamic color palette generated from your seed color",
-  "about.designSmooth": "Smooth animations and transitions",
+  "about.designSmooth": "Animations and transitions",
   "about.designResponsive": "Responsive design for all devices",
   "about.techTitle": "🛠️ Technology",
-  "about.techDesc": "Powered by Vue 3, Vite, and modern web technologies.",
+  "about.techDesc": "Uses Vue 3, Vite, and web technologies.",
   "about.versionTitle": "📝 Version",
   "about.creditsTitle": "🙏 Credits",
   "about.creditsBased": "Based on SNav",

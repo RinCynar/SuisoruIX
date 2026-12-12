@@ -167,17 +167,6 @@ body {
   }
 }
 
-@keyframes fade-blur-in {
-  from {
-    filter: blur(calc(var(--blur) + 20px)) brightness(0.4);
-    transform: scale(1.5);
-  }
-  to {
-    filter: blur(var(--blur)) brightness(1);
-    transform: scale(1.2);
-  }
-}
-
 @keyframes separator-breathe {
   0% {
     opacity: 0.8;

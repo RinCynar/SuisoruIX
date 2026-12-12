@@ -12,7 +12,6 @@
       class="background"
       alt="background"
       :src="bgUrl"
-      :style="{ '--blur': set.backgroundBlur + 'px' }"
       @load="imgLoadComplete"
       @error.once="imgLoadError"
       @animationend="imgAnimationEnd"
@@ -146,7 +145,7 @@ onBeforeUnmount(() => {
   }
   &.focus {
     .background {
-      filter: blur(calc(var(--blur) + 10px)) brightness(0.8);
+      filter: brightness(0.8);
       transform: scale(1.3);
     }
   }
@@ -159,11 +158,8 @@ onBeforeUnmount(() => {
     object-fit: cover;
     backface-visibility: hidden;
     transform: scale(1.2);
-    filter: blur(var(--blur));
     transition:
-      filter var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
       transform var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
-    animation: fade-blur-in 1s var(--md-sys-motion-easing-emphasized-decelerate);
   }
   .gray {
     position: absolute;

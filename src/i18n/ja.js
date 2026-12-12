@@ -52,6 +52,12 @@ export default {
   "settings.tab.basic": "基本",
   "settings.tab.personalize": "カスタマイズ",
   "settings.tab.other": "その他",
+  "settings.language.section": "言語",
+  "settings.language.title": "言語",
+  "settings.language.tip": "表示言語を選択",
+  "settings.language.english": "英語",
+  "settings.language.japanese": "日本語",
+  "settings.language.chinese": "簡体字中国語",
 
   // Settings - theme
   "settings.theme.section": "テーマ",
@@ -76,8 +82,6 @@ export default {
   "settings.theme.remove": "削除",
   "settings.theme.mask": "背景マスク",
   "settings.theme.maskTip": "背景画像の上に暗いグラデーションマスクを表示",
-  "settings.theme.blur": "背景ぼかし",
-  "settings.theme.blurTip": "背景画像のガウスぼかしの度合いを調整",
   "settings.theme.enabled": "{name}に切り替えました",
 
   // Custom background modal
@@ -172,6 +176,8 @@ export default {
   "shortcut.deleteFail": "ショートカットの削除に失敗しました。もう一度お試しください",
   "shortcut.deleteDialogTitle": "ショートカットを削除",
   "shortcut.deleteDialogContent": "{name} のショートカットを削除しますか？この操作は取り消せません！",
+  "shortcut.download": "ダウンロード",
+  "shortcut.upload": "アップロード",
 
   // Footer
   "footer.about": "概要",
@@ -181,14 +187,14 @@ export default {
 
   // About
   "about.title": "✨ SuisoruIX",
-  "about.desc": "オープンソースコミュニティが開発した美しい Material You スタートページ。",
+  "about.desc": "オープンソースコミュニティが管理する Material You スタートページ。",
   "about.designTitle": "🎨 デザイン",
-  "about.designDesc": "Material Design 3（Material You）ガイドラインに基づく機能:",
+  "about.designDesc": "Material Design 3（Material You）ガイドラインを使用:",
   "about.designDynamic": "シードカラーから生成されたダイナミックカラーパレット",
-  "about.designSmooth": "滑らかなアニメーションとトランジション",
+  "about.designSmooth": "アニメーションとトランジション",
   "about.designResponsive": "すべてのデバイスに対応したレスポンシブデザイン",
   "about.techTitle": "🛠️ テクノロジー",
-  "about.techDesc": "Vue 3、Vite、最新のWeb技術で構築されています。",
+  "about.techDesc": "Vue 3、Vite、Web技術を使用。",
   "about.versionTitle": "📝 バージョン",
   "about.creditsTitle": "🙏 クレジット",
   "about.creditsBased": "SNav に基づく",
