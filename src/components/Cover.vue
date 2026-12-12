@@ -37,6 +37,8 @@ const status = statusStore();
 const { t } = useI18n();
 const bgUrl = ref(null);
 const imgTimeout = ref(null);
+const fallbackTimeout = ref(null);
+const imgLoadStatusSet = ref(false);
 const completed = ref(false);
 const emit = defineEmits(["loadComplete", "paletteReady"]);
 
@@ -74,21 +76,41 @@ const extractFromCurrentUrl = async () => {
   publishWallpaperSeed(seed);
 };
 
+const markImgLoaded = () => {
+  if (imgLoadStatusSet.value) return;
+  imgLoadStatusSet.value = true;
+  status.setImgLoadStatus(true);
+};
+
+const markLoadComplete = () => {
+  if (completed.value) return;
+  completed.value = true;
+  emit("loadComplete");
+};
+
 const imgLoadComplete = (event) => {
   extractFromEventTarget(event.target);
+  clearTimeout(fallbackTimeout.value);
   imgTimeout.value = setTimeout(
     () => {
-      status.setImgLoadStatus(true);
+      markImgLoaded();
+      markLoadComplete();
     },
     Math.floor(Math.random() * (600 - 300 + 1)) + 300,
   );
 };
 
 const imgAnimationEnd = () => {
-  if (!completed.value) {
-    completed.value = true;
-    emit("loadComplete");
-  }
+  markLoadComplete();
+};
+
+// Mount fallback: the image load/animationend events can never fire, so the
+// page must still become interactive within a bounded time.
+const imageFallbackReady = () => {
+  fallbackTimeout.value = setTimeout(() => {
+    markImgLoaded();
+    markLoadComplete();
+  }, 1000);
 };
 
 const imgLoadError = () => {
@@ -99,11 +121,8 @@ const imgLoadError = () => {
 
 const solidModeReady = () => {
   imgTimeout.value = setTimeout(() => {
-    status.setImgLoadStatus(true);
-    if (!completed.value) {
-      completed.value = true;
-      emit("loadComplete");
-    }
+    markImgLoaded();
+    markLoadComplete();
   }, 350);
 };
 
@@ -126,11 +145,13 @@ onMounted(() => {
     solidModeReady();
   } else {
     setBgUrl();
+    imageFallbackReady();
   }
 });
 
 onBeforeUnmount(() => {
   clearTimeout(imgTimeout.value);
+  clearTimeout(fallbackTimeout.value);
 });
 </script>
 
