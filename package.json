@@ -22,13 +22,13 @@
     "vue": "^3.3.4"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^4.2.3",
+    "@vitejs/plugin-vue": "^5.2.4",
     "eslint": "^8.55.0",
     "eslint-plugin-vue": "^9.19.2",
     "naive-ui": "^2.34.4",
     "prettier": "^3.1.0",
     "terser": "^5.19.2",
-    "vite": "^4.4.5",
+    "vite": "^5.4.21",
     "vite-plugin-compression": "^0.5.1"
   },
   "pnpm": {
