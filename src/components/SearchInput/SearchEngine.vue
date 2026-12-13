@@ -136,7 +136,7 @@ const setCustomEngine = () => {
   color: var(--md-sys-color-on-surface);
   background-color: var(--md-sys-color-surface-container-highest);
   border-radius: var(--md-sys-shape-corner-extra-large);
-  box-shadow: var(--md-sys-elevation-2);
+  border: 1px solid var(--md-sys-color-outline-variant);
   box-sizing: border-box;
   z-index: 1;
   .all-engine {
@@ -158,8 +158,7 @@ const setCustomEngine = () => {
       font-size: var(--md-sys-typescale-label-large-size);
       line-height: var(--md-sys-typescale-label-large-line);
       transition:
-        background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
-        box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+        background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
       .i-icon {
         margin-right: var(--md-sys-spacing-3);
       }

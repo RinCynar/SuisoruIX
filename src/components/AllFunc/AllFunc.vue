@@ -34,7 +34,7 @@ const status = statusStore();
   background-color: var(--md-sys-color-surface-container-highest);
   color: var(--md-sys-color-on-surface);
   border-radius: var(--md-sys-shape-corner-extra-large);
-  box-shadow: var(--md-sys-elevation-2);
+  border: 1px solid var(--md-sys-color-outline-variant);
   transition:
     opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
     transform var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate),

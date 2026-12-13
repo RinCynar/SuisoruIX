@@ -184,12 +184,11 @@ const changeEngine = () => {
     color: var(--md-sys-color-on-surface);
     background-color: var(--md-sys-color-surface-container-low);
     opacity: 1;
-    box-shadow: var(--md-sys-elevation-0);
+    border: 1px solid var(--md-sys-color-outline-variant);
     animation: fade-up-in 0.7s var(--md-sys-motion-easing-emphasized-decelerate);
     transition:
       transform var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate),
       background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
-      box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
       opacity var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-standard);
     z-index: 1;
     .input {
@@ -261,8 +260,8 @@ const changeEngine = () => {
     width: calc(100% - 48px);
     .all {
       transform: translateY(-80px) scale(1.02);
-      background-color: var(--md-sys-elevation-tint-2);
-      box-shadow: var(--md-sys-elevation-2);
+      background-color: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
       .input {
         color: var(--md-sys-color-on-surface);
         &::placeholder {

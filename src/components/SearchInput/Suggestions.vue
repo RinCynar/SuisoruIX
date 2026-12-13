@@ -192,7 +192,7 @@ defineExpose({ keyboardEvents });
   color: var(--md-sys-color-on-surface);
   background-color: var(--md-sys-color-surface-container-high);
   border-radius: var(--md-sys-shape-corner-extra-large);
-  box-shadow: var(--md-sys-elevation-2);
+  border: 1px solid var(--md-sys-color-outline-variant);
   transition:
     height var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
     opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),

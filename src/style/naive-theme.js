@@ -36,9 +36,9 @@ export function buildNaiveThemeOverrides(tokens) {
   const outlineVariant = t.outlineVariant || "#CAC4D0";
   const shadow = t.shadow || "#000000";
 
-  const elevation1 = `0 1px 2px 0 ${hexToRgba(shadow, 0.15)}, 0 1px 3px 1px ${hexToRgba(shadow, 0.08)}`;
-  const elevation2 = `0 1px 2px 0 ${hexToRgba(shadow, 0.15)}, 0 2px 6px 2px ${hexToRgba(shadow, 0.08)}`;
-  const elevation3 = `0 1px 3px 0 ${hexToRgba(shadow, 0.15)}, 0 4px 8px 3px ${hexToRgba(shadow, 0.08)}`;
+  const elevation1 = "none";
+  const elevation2 = "none";
+  const elevation3 = "none";
 
   const pill = "999px";
   const shapeSmall = "8px";
@@ -106,9 +106,9 @@ export function buildNaiveThemeOverrides(tokens) {
       tagColor: secondaryContainer,
       tabColor: surfaceContainerLow,
       invertedColor: onSurface,
-      boxShadow1: elevation1,
-      boxShadow2: elevation2,
-      boxShadow3: elevation3,
+      boxShadow1: "none",
+      boxShadow2: "none",
+      boxShadow3: "none",
     },
     Button: {
       borderRadiusTiny: pill,
@@ -174,7 +174,7 @@ export function buildNaiveThemeOverrides(tokens) {
       titleFontSizeMedium: "16px",
       titleFontWeight: "500",
       borderColor: outlineVariant,
-      boxShadow: elevation1,
+      boxShadow: "none",
       closeBorderRadius: pill,
     },
     Dialog: {
@@ -194,7 +194,7 @@ export function buildNaiveThemeOverrides(tokens) {
     Modal: {
       color: surfaceContainerHighest,
       textColor: onSurface,
-      boxShadow: elevation3,
+      boxShadow: "none",
     },
     Drawer: {
       color: surfaceContainerHighest,
@@ -303,14 +303,14 @@ export function buildNaiveThemeOverrides(tokens) {
       iconColorSuccess: primary,
       iconColorWarning: error,
       iconColorError: error,
-      boxShadow: elevation2,
+      boxShadow: "none",
     },
     Notification: {
       borderRadius: shapeLarge,
       color: surfaceContainerHighest,
       textColor: onSurface,
       titleTextColor: onSurface,
-      boxShadow: elevation3,
+      boxShadow: "none",
     },
     ColorPicker: {
       borderRadius: shapeMedium,

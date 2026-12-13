@@ -457,12 +457,11 @@ function clickFileDom() {
         gap: var(--md-sys-spacing-3);
         background-color: var(--md-sys-color-surface-container-high);
         border-radius: var(--md-sys-shape-corner-large);
-        box-shadow: var(--md-sys-elevation-1);
+        border: 1px solid var(--md-sys-color-outline-variant);
         font-size: var(--md-sys-typescale-title-medium-size);
         line-height: var(--md-sys-typescale-title-medium-line);
         transition:
           background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
-          box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
           transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
         .icon-container {
           flex-shrink: 0;
@@ -487,13 +486,13 @@ function clickFileDom() {
           white-space: nowrap;
         }
         &:hover {
-          background-color: var(--md-sys-elevation-tint-3);
-          box-shadow: var(--md-sys-elevation-3);
-          transform: translateY(-2px);
+          background-color: var(--md-sys-color-surface-container);
+          border: 1px solid var(--md-sys-color-outline);
         }
         &:active {
           transform: translateY(0);
-          box-shadow: var(--md-sys-elevation-1);
+          background-color: var(--md-sys-color-surface-container-high);
+          border: 1px solid var(--md-sys-color-outline-variant);
         }
       }
     }
