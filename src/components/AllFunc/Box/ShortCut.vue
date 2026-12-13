@@ -431,8 +431,9 @@ function clickFileDom() {
   width: 100%;
   height: 100%;
   .shortcut {
+    flex: 1 1 auto;
+    min-height: 0;
     width: 100%;
-    height: 100%;
     overflow-y: auto;
     .all-shortcut {
       padding: var(--md-sys-spacing-4);
@@ -498,6 +499,8 @@ function clickFileDom() {
     }
   }
   .not-shortcut {
+    flex: 1 1 auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -510,6 +513,7 @@ function clickFileDom() {
     }
   }
   .footer__btn-group {
+    flex: 0 0 auto;
     display: flex;
     padding: var(--md-sys-spacing-3) 0;
     padding-left: var(--md-sys-spacing-4);

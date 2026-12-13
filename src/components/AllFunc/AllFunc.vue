@@ -79,7 +79,8 @@ const status = statusStore();
         max-height: calc(64vh - 84px);
       }
       .not-shortcut {
-        min-height: calc(64vh - 84px);
+        flex: 1 1 auto;
+        min-height: 0;
       }
       &.no-padding {
         .scrollbar {
@@ -117,6 +118,11 @@ const status = statusStore();
       border-radius: var(--md-sys-shape-corner-full);
       background-color: var(--md-sys-color-outline-variant);
       margin: var(--md-sys-spacing-2) auto var(--md-sys-spacing-1);
+    }
+    // The sheet handle occupies 16px above the tabs; keep the panes inside the panel.
+    .all-box,
+    .all-set {
+      height: calc(100% - 16px);
     }
     :deep(.scrollbar) {
       max-height: calc(68vh - 84px);

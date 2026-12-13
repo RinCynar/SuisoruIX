@@ -90,6 +90,7 @@ body {
 }
 
 .n-scrollbar {
+  box-sizing: border-box;
   .n-scrollbar-rail {
     right: 0 !important;
   }
