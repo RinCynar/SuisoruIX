@@ -255,10 +255,13 @@ watch(
     if (newVal) {
       stopLoadingIndicator();
     } else {
-      // Loading view is about to show, start indicator
-      nextTick(() => {
+      // Loading view is about to show. With mode="out-in" Transition,
+      // the #loading element (containing the canvas) is inserted after
+      // the current DOM update cycle. We use a short timeout to ensure
+      // the canvas exists in the DOM before starting the indicator.
+      setTimeout(() => {
         startLoadingIndicator();
-      });
+      }, 0);
     }
   },
   { immediate: true }
