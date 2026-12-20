@@ -52,7 +52,7 @@
         </Transition>
       </main>
       <div v-else id="loading">
-        <img src="/icon/logo.png" alt="logo" class="logo" />
+        <canvas id="loading-canvas" width="112" height="112"></canvas>
         <span class="tip">SuisoruIX</span>
       </div>
     </Transition>
@@ -60,7 +60,7 @@
 </template>
 
 <script setup>
-import { onMounted, onBeforeUnmount, nextTick, watch, ref } from "vue";
+import { onMounted, onBeforeUnmount, nextTick, watch, ref, onUnmounted } from "vue";
 import { statusStore, setStore } from "@/stores";
 import { getGreetingKey } from "@/utils/timeTools";
 import {
@@ -80,6 +80,189 @@ const set = setStore();
 const status = statusStore();
 const { t } = useI18n();
 const mainClickable = ref(false);
+
+// Loading indicator state
+let animationFrameId = null;
+let loadingIndicator = null;
+
+// M3 Loading Indicator implementation (Contained variant)
+class M3LoadingIndicator {
+  constructor(canvas, options = {}) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.contained = Boolean(options.contained);
+    this.stepDuration = options.stepDuration || 0.65;
+    this.baseSpinSpeed = options.baseSpinSpeed || 1.25;
+    this.rotPerStep = Math.PI / 2;
+    this.morphStiffness = options.morphStiffness || 220;
+    this.morphDamping = options.morphDamping || 0.58;
+
+    const TAU = Math.PI * 2;
+    const N = 160;
+
+    // Shape definitions
+    this.shapes = [
+      this.samplePolarShape(() => 1.0, N),
+      this.samplePolarShape(this.lobeFn(8, 0.14), N),
+      this.samplePolarShape(this.roundedPolygonFn(4, 0.36), N),
+      this.samplePolarShape(this.lobeFn(5, 0.22), N),
+      this.samplePolarShape(this.roundedPolygonFn(6, 0.32), N),
+      this.samplePolarShape(this.lobeFn(12, 0.11), N),
+    ];
+
+    this.startTime = performance.now();
+  }
+
+  springStep(x, stiffness = 200, dampingRatio = 0.6) {
+    if (x <= 0) return 0;
+    const w0 = Math.sqrt(stiffness);
+    const zeta = dampingRatio;
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      const envelope = Math.exp(-zeta * w0 * x);
+      return 1 - envelope * (Math.cos(wd * x) + (zeta / Math.sqrt(1 - zeta * zeta)) * Math.sin(wd * x));
+    } else {
+      const envelope = Math.exp(-w0 * x);
+      return 1 - envelope * (1 + w0 * x);
+    }
+  }
+
+  samplePolarShape(fn, segments = 160) {
+    const pts = [];
+    const TAU = Math.PI * 2;
+    for (let i = 0; i < segments; i++) {
+      const theta = (i / segments) * TAU;
+      const r = fn(theta);
+      pts.push({ x: Math.cos(theta) * r, y: Math.sin(theta) * r });
+    }
+    return pts;
+  }
+
+  lobeFn(lobes, amp = 0.18) {
+    return (theta) => 0.92 + amp * Math.cos(lobes * theta);
+  }
+
+  roundedPolygonFn(sides, roundness = 0.3) {
+    return (theta) => {
+      const TAU = Math.PI * 2;
+      const sector = TAU / sides;
+      const local = ((theta % sector) + sector) % sector - sector / 2;
+      const base = Math.cos(sector / 2) / Math.cos(local);
+      return (1 - roundness) + Math.min(base, 1.38) * roundness;
+    };
+  }
+
+  lerpShapes(a, b, t) {
+    const out = new Array(a.length);
+    for (let i = 0; i < a.length; i++) {
+      out[i] = {
+        x: a[i].x + (b[i].x - a[i].x) * t,
+        y: a[i].y + (b[i].y - a[i].y) * t,
+      };
+    }
+    return out;
+  }
+
+  drawPolygon(ctx, pts, cx, cy, radius, rotation) {
+    const cosR = Math.cos(rotation);
+    const sinR = Math.sin(rotation);
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      const rx = pts[i].x * cosR - pts[i].y * sinR;
+      const ry = pts[i].x * sinR + pts[i].y * cosR;
+      const x = cx + rx * radius;
+      const y = cy + ry * radius;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  render(now) {
+    const elapsedSec = (now - this.startTime) / 1000;
+    const totalSteps = this.shapes.length;
+    const stepFloat = elapsedSec / this.stepDuration;
+    const stepIndex = Math.floor(stepFloat);
+    const stepTime = elapsedSec - stepIndex * this.stepDuration;
+
+    const idxA = stepIndex % totalSteps;
+    const idxB = (stepIndex + 1) % totalSteps;
+
+    const t = this.springStep(stepTime, this.morphStiffness, this.morphDamping);
+    const morphed = this.lerpShapes(this.shapes[idxA], this.shapes[idxB], t);
+
+    const rotSpring = this.springStep(stepTime, 180, 0.65);
+    const rotation = elapsedSec * this.baseSpinSpeed + (stepIndex + rotSpring) * this.rotPerStep;
+
+    const { width: w, height: h } = this.canvas;
+    const cx = w / 2;
+    const cy = h / 2;
+    const ctx = this.ctx;
+
+    ctx.clearRect(0, 0, w, h);
+
+    if (this.contained) {
+      ctx.fillStyle = this.containerColor;
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.min(w, h) * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = this.indicatorColor;
+      this.drawPolygon(ctx, morphed, cx, cy, Math.min(w, h) * 0.26, rotation);
+    } else {
+      ctx.fillStyle = this.indicatorColor;
+      this.drawPolygon(ctx, morphed, cx, cy, Math.min(w, h) * 0.34, rotation);
+    }
+  }
+
+  setColor(containerColor, indicatorColor) {
+    this.containerColor = containerColor;
+    this.indicatorColor = indicatorColor;
+  }
+}
+
+const startLoadingIndicator = () => {
+  const canvas = document.getElementById("loading-canvas");
+  if (!canvas) return;
+
+  // Get theme colors from CSS variables
+  const computed = getComputedStyle(document.documentElement);
+  const containerColor = computed.getPropertyValue("--md-sys-color-primary-container").trim();
+  const indicatorColor = computed.getPropertyValue("--md-sys-color-on-primary-container").trim();
+
+  loadingIndicator = new M3LoadingIndicator(canvas, { contained: true });
+  loadingIndicator.setColor(containerColor, indicatorColor);
+
+  const animate = (now) => {
+    loadingIndicator.render(now);
+    animationFrameId = requestAnimationFrame(animate);
+  };
+  animationFrameId = requestAnimationFrame(animate);
+};
+
+const stopLoadingIndicator = () => {
+  if (animationFrameId) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
+  loadingIndicator = null;
+};
+
+// Watch status.imgLoadStatus to start/stop the indicator
+watch(
+  () => status.imgLoadStatus,
+  (newVal) => {
+    if (newVal) {
+      stopLoadingIndicator();
+    } else {
+      // Loading view is about to show, start indicator
+      nextTick(() => {
+        startLoadingIndicator();
+      });
+    }
+  },
+  { immediate: true }
+);
 
 const welcomeText = import.meta.env.VITE_WELCOME_TEXT ?? "Ciallo～(∠・ω< )⌒☆";
 
@@ -152,6 +335,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   systemThemeQuery?.removeEventListener("change", onSystemThemeChange);
+  stopLoadingIndicator();
 });
 </script>
 
@@ -246,12 +430,6 @@ onBeforeUnmount(() => {
 #loading {
   color: var(--md-sys-color-on-surface);
   background-color: var(--md-sys-color-surface);
-  .logo {
-    width: 96px;
-    height: 96px;
-    margin-bottom: var(--md-sys-spacing-5);
-    animation: logo-breathe 3s infinite alternate;
-  }
   .tip {
     font-size: var(--md-sys-typescale-title-large-size);
     line-height: var(--md-sys-typescale-title-large-line);
