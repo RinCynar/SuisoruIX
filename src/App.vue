@@ -180,14 +180,19 @@ class M3LoadingIndicator {
   }
 
   render(now) {
-    const elapsedSec = (now - this.startTime) / 1000;
+    // The first animation frame can carry a timestamp that predates the
+    // instance's startTime: requestAnimationFrame is registered from a
+    // setTimeout(0) task inside an already-latched frame. A negative delta
+    // would make stepIndex -1 and index shapes[-1], so clamp the elapsed time
+    // to zero and keep both shape indices non-negative.
+    const elapsedSec = Math.max(0, now - this.startTime) / 1000;
     const totalSteps = this.shapes.length;
     const stepFloat = elapsedSec / this.stepDuration;
     const stepIndex = Math.floor(stepFloat);
     const stepTime = elapsedSec - stepIndex * this.stepDuration;
 
-    const idxA = stepIndex % totalSteps;
-    const idxB = (stepIndex + 1) % totalSteps;
+    const idxA = ((stepIndex % totalSteps) + totalSteps) % totalSteps;
+    const idxB = (((stepIndex + 1) % totalSteps) + totalSteps) % totalSteps;
 
     const t = this.springStep(stepTime, this.morphStiffness, this.morphDamping);
     const morphed = this.lerpShapes(this.shapes[idxA], this.shapes[idxB], t);
